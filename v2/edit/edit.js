@@ -24,6 +24,7 @@
     const i = s.indexOf("window.SITE");
     const d = JSON.parse(s.slice(s.indexOf("=", i) + 1).trim().replace(/;$/, ""));
     if (!d.hero || !d.notice || !d.price) throw new Error("format");
+    d.terms ||= []; // 이용 규정을 만들기 전의 내용
     return d;
   };
   const from64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
@@ -227,7 +228,7 @@
       ["기본 세트", "", () => D.price, [list("상품", "sets", (p) => `${p.name} · ${won(p.price)}`, () => ({ name: "", file: "", price: null, lens: true }), product)]],
       ["단일 구성", "", () => D.price, [list("상품", "singles", (p) => `${p.name} · ${won(p.price)}`, () => ({ name: "", file: "", price: null }), product)]],
       ["추가 옵션", "", () => D.price, [at("confirm", row(text("컨펌 이름", "name"), text("단위", "note"), num("추가금 (원)", "price", "", 0))), list("옵션", "extras", (p) => `${p.name} · ${won(p.price)}`, () => ({ name: "", price: 0 }), [text("이름", "name"), num("추가금 (원)", "price", "", 0)])]],
-      ["사용 용도", "전체 금액에 곱해지는 배수입니다.", () => D.price, [list("용도", "usage", (u) => `${u.name} ×${u.times}`, () => ({ name: "", times: 1, text: "" }), [text("이름", "name"), num("배수", "times", "", 1), area("설명", "text", "‘사용 용도 안내’ 창에 나옵니다.")])]],
+      ["사용 용도", "전체 금액에 곱해지는 배수입니다.", () => D.price, [list("용도", "usage", (u) => `${u.name} ×${u.times}`, () => ({ name: "", times: 1, text: "" }), [text("이름", "name"), num("배수", "times", "", 1), area("설명", "text", "‘사용 용도·이용 규정’ 창에 나옵니다.")])]],
       ["협업 할인·별도 문의", "", () => D.price, [at("discount", text("견적에 보일 이름", "name"), text("신청서 선택 글자", "label"), num("할인 금액 (원)", "price", "할인은 앞에 -를 붙입니다. 예: -10000", 0)), area("별도 문의 항목", "inquiry")]],
     ]],
     ["개인작", "shop", [
@@ -240,6 +241,8 @@
       ["작업 규정", "‘작업 규정 보기’ 창에 나옵니다.", () => D, [list("항목", "delivery", (d) => d.title, () => ({ title: "", list: [] }), (d) => (d.groups
         ? [text("제목", "title"), list("구성", "groups", (g) => g.name, () => ({ name: "", files: [] }), [text("구성 이름", "name"), list("전달 파일", "files", (f) => f.when || f.file, () => ({ when: "", file: "", note: "" }), [text("조건 (작은 글씨)", "when"), text("파일", "file"), area("설명 (작은 글씨)", "note")])])]
         : [text("제목", "title"), lines("내용", "list")])), area("백업 안내", "backup")]],
+      ["이용 규정", "‘사용 용도·이용 규정’ 창에 나옵니다. 허용은 초록, 협의는 노랑, 금지는 분홍으로 자동 표시됩니다.", () => D, [list("규정", "terms", (t) => t.title, () => ({ title: "", rows: [], noteTitle: null, notes: [] }), [text("제목", "title"),
+        list("항목", "rows", (r) => [r.name, r.rule].filter(Boolean).join(" · "), () => ({ name: "", rule: null, text: null }), [text("항목", "name"), text("허용 여부·규정 (색 표시)", "rule", "비워두면 보이지 않습니다."), area("세부 내용", "text")]), text("안내 제목", "noteTitle"), lines("안내 글", "notes")])]],
       ["상담 항목", "", () => D, [list("상담", "consults", (c) => c.name, () => ({ name: "", text: "" }), [text("이름", "name"), text("설명", "text")])]],
       ["신청서 받을 곳", "", () => D.form, [text("주소", "endpoint", "Formspree 같은 폼 서비스 주소입니다. 비워두면 신청서를 복사해서 보내는 방식이 됩니다."), num("첨부 파일 최대 용량 (MB)", "maxFileMB", "", 10)]],
     ]],

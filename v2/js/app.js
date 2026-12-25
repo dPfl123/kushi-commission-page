@@ -128,7 +128,7 @@ window.KusiApp = (root, base, cursorFrames) => {
   const N = S.notice, imp = N.important;
   $("noticeBody").innerHTML = `
     <div class="board">
-      ${mini("커미션 접수 상태", `<p class="big-status">${badge(N.status, "접수 상태 작성 예정")}</p>${N.statusText ? `<p>${esc(N.statusText)}</p>` : ""}<p class="row"><button class="btn pink" type="button" data-open="rules">작업 규정 보기</button><button class="btn" type="button" data-open="usage">사용 용도 안내</button></p>`, "", "b1")}
+      ${mini("커미션 접수 상태", `<p class="big-status">${badge(N.status, "접수 상태 작성 예정")}</p>${N.statusText ? `<p>${esc(N.statusText)}</p>` : ""}<p class="row"><button class="btn pink" type="button" data-open="rules">작업 규정 보기</button><button class="btn" type="button" data-open="usage">사용 용도·이용 규정</button></p>`, "", "b1")}
       ${mini(imp.title, `<p class="lead">${esc(imp.text)}</p>${imp.popup ? '<button class="btn pink" type="button" data-open="important">팝업으로 보기</button>' : ""}`, "yellow", "b2")}
       ${N.boards.map((b, i) => mini(b.title, `${b.date ? `<time>${esc(b.date)}</time>` : ""}<p>${tba(b.text, "현재 등록된 안내가 없습니다.")}</p>`, ["blue", "lav", "blue"][i % 3], "b3")).join("")}
     </div>
@@ -398,7 +398,7 @@ window.KusiApp = (root, base, cursorFrames) => {
       <div class="note yellow"><h3>수정 안내</h3><p class="big" lang="en">${esc(S.revision.big)}</p><p>${esc(S.revision.text)}</p></div>
       <div class="note blue"><h3>별도 문의 항목</h3><p>${tba(P.inquiry)}</p></div>
     </div>
-    <p class="row"><button class="btn" type="button" data-open="usage">사용 용도 안내</button><button class="btn" type="button" data-open="rules">작업 규정 보기</button><a class="btn pink" href="#apply">견적 내고 신청하기</a></p>`;
+    <p class="row"><button class="btn" type="button" data-open="usage">사용 용도·이용 규정</button><button class="btn" type="button" data-open="rules">작업 규정 보기</button><a class="btn pink" href="#apply">견적 내고 신청하기</a></p>`;
 
   /* ---------- 7. 개인작 판매 ---------- */
   const items = S.shop.items;
@@ -465,12 +465,14 @@ window.KusiApp = (root, base, cursorFrames) => {
   /* ---------- 하위 창 ---------- */
   const given = (groups) => `<div class="given">${groups.map((g) => `<section><h4>${esc(g.name)}</h4>${g.files.map((f) => `<p>${f.when ? `<small>${esc(f.when)}</small>` : ""}<b>${esc(f.file)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ""}</p>`).join("")}</section>`).join("")}</div>`;
   const rules = () => ({ id: "rules", title: "작업 규정", width: 640, content: `<h3 class="sub">작업 기간</h3><p>${esc(S.period.text)}</p><p>${esc(imp.text)}</p><h3 class="sub">수정 횟수</h3><p>${esc(S.revision.text)}</p>` + S.delivery.map((d) => `<h3 class="sub">${esc(d.title)}</h3>${d.groups ? given(d.groups) : `<ul class="list">${d.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`}`).join("") + `<p class="note yellow">${esc(S.backup)}</p>` });
-  // 사용 용도: 배수와 뜻, 실제 상품 가격으로 계산한 예시를 한눈에 보여준다
+  // 사용 용도: 배수와 계산 예시, 그 아래에 이용 규정을 항목별로 접어서 보여준다
+  const mood = (t) => (/금지|불가|제외/.test(t) ? "no" : /조건|별도|협의|동의|필요/.test(t) ? "ask" : /허용|가능|없음/.test(t) ? "ok" : "");
+  const term = (t, i) => `<details class="term"${i ? "" : " open"}><summary>${i + 1}. ${esc(t.title)}</summary><dl>${t.rows.map((r) => `<div><dt>${esc(r.name)}</dt><dd>${r.rule ? `<b class="rule ${mood(r.rule)}">${esc(r.rule)}</b>` : ""}${r.text ? `<span>${esc(r.text)}</span>` : ""}</dd></div>`).join("")}</dl>${t.notes.length ? `<div class="term-note">${t.noteTitle ? `<h4>${esc(t.noteTitle)}</h4>` : ""}<ul class="list">${t.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}</details>`;
   const usage = () => {
-    const ex = P.singles.find((p) => p.price) || P.sets.find((p) => p.price), scope = S.delivery.find((d) => d.title === "사용 범위" && d.list);
-    return { id: "usage", title: "사용 용도 안내", tone: "blue", width: 640, content: `<p class="lead">고른 상품과 옵션을 모두 더한 금액에 용도별 배수가 적용됩니다.</p>
+    const ex = P.singles.find((p) => p.price) || P.sets.find((p) => p.price), terms = S.terms || [];
+    return { id: "usage", title: "사용 용도·이용 규정", tone: "blue", width: 720, content: `<p class="lead">고른 상품과 옵션을 모두 더한 금액에 용도별 배수가 적용됩니다.</p>
       <div class="uses">${P.usage.map((u) => `<section><b class="times">${u.times === 1 ? "기본" : "×" + u.times}</b><div><h4>${esc(u.name)}</h4>${u.text ? `<p>${esc(u.text)}</p>` : ""}${ex ? `<small>예) ${esc(ex.name)} ${won(ex.price)}${u.times === 1 ? "" : ` × ${u.times} = <b>${won(ex.price * u.times)}</b>`}</small>` : ""}</div></section>`).join("")}</div>
-      ${scope ? `<h3 class="sub">${esc(scope.title)}</h3><ul class="list">${scope.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+      ${terms.length ? `<h3 class="sub">이용 규정</h3>${terms.map(term).join("")}` : ""}
       <p class="row"><button class="btn" type="button" data-open="rules">작업 규정 보기</button></p>` };
   };
   const faq = () => ({ id: "faq", title: "자주 묻는 질문", tone: "blue", width: 600, content: S.faq.map((f, i) => `<div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-${i}">${esc(f.q)}</button><div class="faq-a" id="faq-${i}"><p>${esc(f.a)}</p></div></div>`).join("") });
@@ -517,8 +519,8 @@ window.KusiApp = (root, base, cursorFrames) => {
       <label for="fDue">희망 마감일<input id="fDue" type="date" min="${today}"></label>
       <label for="fEtc" class="wide">기타 요청 사항<textarea id="fEtc" rows="4" placeholder="추가로 전달할 내용을 적어주세요."></textarea></label></div></fieldset>
     <div class="total"><div><span>내가 고른 항목</span><div id="chosen" class="chosen"></div></div><p><span>예상 견적</span><strong id="sum" aria-live="polite"></strong></p></div>
-    <label class="agree" for="fAgree"><input id="fAgree" type="checkbox"><span>작업 규정(작업 기간, 수정 횟수, 사용 범위, 파일 전달)을 확인했고 동의합니다. ${REQ}</span></label>
-    <p class="row end"><button class="btn" type="button" data-open="rules">작업 규정 보기</button><button class="btn" type="button" data-open="faq">자주 묻는 질문</button></p>
+    <label class="agree" for="fAgree"><input id="fAgree" type="checkbox"><span>작업 규정(작업 기간, 수정 횟수, 사용 범위, 파일 전달)과 이용 규정을 확인했고 동의합니다. ${REQ}</span></label>
+    <p class="row end"><button class="btn" type="button" data-open="rules">작업 규정 보기</button><button class="btn" type="button" data-open="usage">사용 용도·이용 규정</button><button class="btn" type="button" data-open="faq">자주 묻는 질문</button></p>
     ${online ? "" : '<p class="note blue">지금은 신청서를 <b>복사해서 보내는 방식</b>이에요. 아래 버튼으로 복사한 뒤 아트머그의 ‘문의 및 답변’에 붙여 넣어주세요. 복사만으로는 접수되지 않습니다.</p>'}
     <p class="row end"><button class="btn" type="button" id="resetForm">초기화</button><button class="btn pink large" type="submit" id="send">${online ? "신청서 보내기" : "신청서 복사하기"}</button></p>
     <p class="msg" id="msg" role="status"></p>
@@ -563,7 +565,7 @@ ${q.it.map((i) => `· ${i.name} (${plus(i.price)})`).join("\n") || "· 선택 �
 작업 요청 사항 : ${v("fStyle")}${$("lensBox").hidden ? "" : `\n렌즈 필수 요소 : ${v("fLens")}`}
 첨부 파일 : ${files.map((f) => f.name).join(", ") || "없음"}
 기타 요청 사항 : ${v("fEtc")}
-작업 규정 동의 : ${$("fAgree").checked ? "동의함" : "미동의"}`;
+작업·이용 규정 동의 : ${$("fAgree").checked ? "동의함" : "미동의"}`;
   }
   function refresh() {
     const q = quote();
@@ -635,7 +637,7 @@ ${q.it.map((i) => `· ${i.name} (${plus(i.price)})`).join("\n") || "· 선택 �
       if (!$(id).value.trim()) return [$(id), m];
     if (!checked("shop").length && !checked("set").length && !checked("single").length && !checked("consult").length) return [form.querySelector("[name=set]"), "신청 유형을 하나 이상 골라주세요."];
     if (!$("fLink").validity.valid) return [$("fLink"), "자료 링크는 https:// 로 시작하는 주소로 적어주세요."];
-    if (!$("fAgree").checked) return [$("fAgree"), "작업 규정에 동의해주세요."];
+    if (!$("fAgree").checked) return [$("fAgree"), "작업 규정과 이용 규정에 동의해주세요."];
   }
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
