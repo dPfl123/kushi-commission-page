@@ -227,7 +227,7 @@
       ["기본 세트", "", () => D.price, [list("상품", "sets", (p) => `${p.name} · ${won(p.price)}`, () => ({ name: "", file: "", price: null, lens: true }), product)]],
       ["단일 구성", "", () => D.price, [list("상품", "singles", (p) => `${p.name} · ${won(p.price)}`, () => ({ name: "", file: "", price: null }), product)]],
       ["추가 옵션", "", () => D.price, [at("confirm", row(text("컨펌 이름", "name"), text("단위", "note"), num("추가금 (원)", "price", "", 0))), list("옵션", "extras", (p) => `${p.name} · ${won(p.price)}`, () => ({ name: "", price: 0 }), [text("이름", "name"), num("추가금 (원)", "price", "", 0)])]],
-      ["사용 용도", "전체 금액에 곱해지는 배수입니다.", () => D.price, [list("용도", "usage", (u) => `${u.name} ×${u.times}`, () => ({ name: "", times: 1 }), [text("이름", "name"), num("배수", "times", "", 1)])]],
+      ["사용 용도", "전체 금액에 곱해지는 배수입니다.", () => D.price, [list("용도", "usage", (u) => `${u.name} ×${u.times}`, () => ({ name: "", times: 1, text: "" }), [text("이름", "name"), num("배수", "times", "", 1), area("설명", "text", "‘사용 용도 안내’ 창에 나옵니다.")])]],
       ["협업 할인·별도 문의", "", () => D.price, [at("discount", text("견적에 보일 이름", "name"), text("신청서 선택 글자", "label"), num("할인 금액 (원)", "price", "할인은 앞에 -를 붙입니다. 예: -10000", 0)), area("별도 문의 항목", "inquiry")]],
     ]],
     ["개인작", "shop", [

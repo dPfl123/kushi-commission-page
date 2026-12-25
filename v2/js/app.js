@@ -128,7 +128,7 @@ window.KusiApp = (root, base, cursorFrames) => {
   const N = S.notice, imp = N.important;
   $("noticeBody").innerHTML = `
     <div class="board">
-      ${mini("커미션 접수 상태", `<p class="big-status">${badge(N.status, "접수 상태 작성 예정")}</p>${N.statusText ? `<p>${esc(N.statusText)}</p>` : ""}`, "", "b1")}
+      ${mini("커미션 접수 상태", `<p class="big-status">${badge(N.status, "접수 상태 작성 예정")}</p>${N.statusText ? `<p>${esc(N.statusText)}</p>` : ""}<p class="row"><button class="btn pink" type="button" data-open="rules">작업 규정 보기</button><button class="btn" type="button" data-open="usage">사용 용도 안내</button></p>`, "", "b1")}
       ${mini(imp.title, `<p class="lead">${esc(imp.text)}</p>${imp.popup ? '<button class="btn pink" type="button" data-open="important">팝업으로 보기</button>' : ""}`, "yellow", "b2")}
       ${N.boards.map((b, i) => mini(b.title, `${b.date ? `<time>${esc(b.date)}</time>` : ""}<p>${tba(b.text, "현재 등록된 안내가 없습니다.")}</p>`, ["blue", "lav", "blue"][i % 3], "b3")).join("")}
     </div>
@@ -398,7 +398,7 @@ window.KusiApp = (root, base, cursorFrames) => {
       <div class="note yellow"><h3>수정 안내</h3><p class="big" lang="en">${esc(S.revision.big)}</p><p>${esc(S.revision.text)}</p></div>
       <div class="note blue"><h3>별도 문의 항목</h3><p>${tba(P.inquiry)}</p></div>
     </div>
-    <p class="row"><button class="btn" type="button" data-open="rules">작업 규정 보기</button><a class="btn pink" href="#apply">견적 내고 신청하기</a></p>`;
+    <p class="row"><button class="btn" type="button" data-open="usage">사용 용도 안내</button><button class="btn" type="button" data-open="rules">작업 규정 보기</button><a class="btn pink" href="#apply">견적 내고 신청하기</a></p>`;
 
   /* ---------- 7. 개인작 판매 ---------- */
   const items = S.shop.items;
@@ -465,9 +465,17 @@ window.KusiApp = (root, base, cursorFrames) => {
   /* ---------- 하위 창 ---------- */
   const given = (groups) => `<div class="given">${groups.map((g) => `<section><h4>${esc(g.name)}</h4>${g.files.map((f) => `<p>${f.when ? `<small>${esc(f.when)}</small>` : ""}<b>${esc(f.file)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ""}</p>`).join("")}</section>`).join("")}</div>`;
   const rules = () => ({ id: "rules", title: "작업 규정", width: 640, content: `<h3 class="sub">작업 기간</h3><p>${esc(S.period.text)}</p><p>${esc(imp.text)}</p><h3 class="sub">수정 횟수</h3><p>${esc(S.revision.text)}</p>` + S.delivery.map((d) => `<h3 class="sub">${esc(d.title)}</h3>${d.groups ? given(d.groups) : `<ul class="list">${d.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`}`).join("") + `<p class="note yellow">${esc(S.backup)}</p>` });
+  // 사용 용도: 배수와 뜻, 실제 상품 가격으로 계산한 예시를 한눈에 보여준다
+  const usage = () => {
+    const ex = P.singles.find((p) => p.price) || P.sets.find((p) => p.price), scope = S.delivery.find((d) => d.title === "사용 범위" && d.list);
+    return { id: "usage", title: "사용 용도 안내", tone: "blue", width: 640, content: `<p class="lead">고른 상품과 옵션을 모두 더한 금액에 용도별 배수가 적용됩니다.</p>
+      <div class="uses">${P.usage.map((u) => `<section><b class="times">${u.times === 1 ? "기본" : "×" + u.times}</b><div><h4>${esc(u.name)}</h4>${u.text ? `<p>${esc(u.text)}</p>` : ""}${ex ? `<small>예) ${esc(ex.name)} ${won(ex.price)}${u.times === 1 ? "" : ` × ${u.times} = <b>${won(ex.price * u.times)}</b>`}</small>` : ""}</div></section>`).join("")}</div>
+      ${scope ? `<h3 class="sub">${esc(scope.title)}</h3><ul class="list">${scope.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+      <p class="row"><button class="btn" type="button" data-open="rules">작업 규정 보기</button></p>` };
+  };
   const faq = () => ({ id: "faq", title: "자주 묻는 질문", tone: "blue", width: 600, content: S.faq.map((f, i) => `<div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-${i}">${esc(f.q)}</button><div class="faq-a" id="faq-${i}"><p>${esc(f.a)}</p></div></div>`).join("") });
   const important = () => ({ id: "important", title: "중요 공지", tone: "yellow", width: 440, content: `<div class="alert"><svg aria-hidden="true"><use href="#s-star"/></svg><div><h3>${esc(imp.title)}</h3><p>${esc(imp.text)}</p></div></div>` });
-  const OPEN = { profile, shop, rules, faq, important };
+  const OPEN = { profile, shop, rules, usage, faq, important };
 
   root.addEventListener("click", (e) => {
     const t = e.target.closest("[data-open],[data-item],[data-ask],[data-zoom],[data-swap]");
