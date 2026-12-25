@@ -1,0 +1,93 @@
+/* 아트머그가 원래 가지고 있는 화면(메뉴·주문 칸·문의·후기·하단)을 쿠시 페이지에 맞춰 꾸미는 파일.
+   모양만 바꾸고 기능은 건드리지 않는다. 필요 없으면 artmug-loader.js 에서 이 파일을 부르는 줄만 지우면 된다.
+   광고 배너는 꾸미지 않는다. */
+:root{
+  --kp:"Galmuri11","IBM Plex Sans KR","Malgun Gothic",sans-serif;--ki:#4b2f42;
+  --kg:linear-gradient(180deg,rgba(255,255,255,.96) 0,rgba(255,255,255,.46) 46%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.5) 100%);
+  --kl:inset 0 2px 1px #fff,0 0 0 1px #a497a8,0 5px 8px rgba(112,88,116,.24),0 14px 26px rgba(112,88,116,.28);
+  --kb:inset 0 2px 1px #fff,inset 0 -4px 6px rgba(140,70,110,.3),0 3px 5px rgba(112,88,116,.3),0 6px 12px rgba(112,88,116,.18);
+  --kd:inset 0 2px 5px rgba(112,88,116,.3),inset 0 0 0 1px #b9a9bd;
+}
+
+/* ── 공통: 누르는 버튼 ── */
+.btn_open{background:transparent!important}
+.btn_open_btn,#rightInfo .btn_qna,#rightInfo .btn_order,#rightInfo .addBtn,#cont_qna .sBtn1,#select_option .btn1,#select_option .btn2,#topUtil #topbtn1,#topUtil #topbtn2{
+  box-sizing:border-box;font-family:var(--kp)!important;font-weight:700!important;color:var(--ki)!important;border:1px solid #a58fa8!important;border-radius:999px!important;background:var(--kg),#d9cfe2!important;box-shadow:var(--kb)!important;text-shadow:0 1px 0 #fff;transition:filter .15s,translate .15s}
+.btn_open_btn,#rightInfo .btn_order,#cont_qna .sBtn1,#select_option .btn2,#topUtil #topbtn1{border-color:#bd6f97!important;background:var(--kg),#ec8fb9!important}
+#rightInfo .btn_qna *,#rightInfo .btn_order *,#select_option .btn1 *,#select_option .btn2 *{color:var(--ki)!important}
+.btn_open_btn{max-width:92%}
+:is(.btn_open_btn,#rightInfo .btn_qna,#rightInfo .btn_order,#rightInfo .addBtn,#cont_qna .sBtn1,#select_option .btn1,#select_option .btn2,#topUtil #topbtn1,#topUtil #topbtn2):hover{filter:brightness(1.05) saturate(1.15);translate:0 -2px}
+:is(.btn_open_btn,#rightInfo .btn_qna,#rightInfo .btn_order,#rightInfo .addBtn,#cont_qna .sBtn1,#select_option .btn1,#select_option .btn2,#topUtil #topbtn1,#topUtil #topbtn2):active{filter:brightness(.95);translate:0 1px}
+#rightInfo .orange,#rightInfo .orange *,#cont_qna .orange,#detailViews .orange,#detailViews .orange *,#writerInfo .orange,#writerInfo .orange *,#select_option .orange,#select_option .orange *,#goodsDetail .orange,#goodsDetail .orange *{color:#b3306f!important}
+.bill_mark{border-color:#e7b3cc!important;background:#ffeaf3!important;color:var(--ki)!important}
+
+/* ── PC: 맨 위 메뉴 ── */
+#topUtil{background:var(--kg),#f0a5c6!important;box-shadow:inset 0 -4px 6px rgba(170,70,120,.3),0 1px 0 #a9728f,0 6px 14px rgba(112,88,116,.26)}
+#topUtil .menuTop{font-family:var(--kp)!important;font-weight:700!important;color:var(--ki)!important;text-shadow:0 1px 0 #fff}
+#topUtil .menuTop:hover{background:rgba(255,255,255,.5)!important}
+/* 로고 그림은 바탕이 주황색으로 칠해져 있어 색만 분홍으로 돌린다 */
+#topUtil #logo img{border-radius:0 0 14px 14px;filter:hue-rotate(-46deg) saturate(.8)}
+#topUtil #topbtn1,#topUtil #topbtn2{height:39px!important;line-height:36px!important;margin:13px 0 0 8px!important;padding-top:0!important;padding-bottom:0!important}
+#topUtil .menuTop_s{overflow:hidden;border-radius:0 0 14px 14px;background:#fff!important;box-shadow:var(--kl)}
+#topUtil .menuTop_s ul{background:#fff!important}#topUtil .menuTop_s ul:hover{background:#ffe3ef!important}
+#topUtil .menuTop_s p{color:var(--ki)!important}
+
+/* ── PC: 제목, 대표 그림, 주문 칸 ── */
+#goods_head{box-sizing:border-box;padding:14px 20px!important;margin-bottom:18px!important;border:0!important;border-radius:16px!important;background:var(--kg),#e99abf!important;box-shadow:inset 0 -4px 6px rgba(170,70,120,.34),var(--kl)!important}
+#goods_head .goods_title,#goods_head .goods_title a{font-family:var(--kp)!important;font-weight:700!important;color:var(--ki)!important;text-shadow:0 1px 0 #fff}
+#goods_head .making,#goods_head .goods_num,#goods_head .goods_num *{color:#5f4456!important}
+#big_img img{box-sizing:border-box;border:5px solid #fff;border-radius:16px;box-shadow:0 0 0 1px #a497a8,0 5px 10px rgba(112,88,116,.26)}
+#rightInfo{background:transparent!important}
+#rightInfo #profile,#rightInfo #goodsInfo,#rightInfo #goodsOrder{box-sizing:border-box;margin-bottom:18px!important;border:0!important;border-radius:16px!important;background:linear-gradient(#fff,#fbf4f9)!important;box-shadow:var(--kl)!important}
+#rightInfo ul.head{font-family:var(--kp)!important;font-weight:700!important;color:var(--ki)!important;border:0!important;border-radius:16px 16px 4px 4px!important;background:var(--kg),#8cc8e6!important;box-shadow:inset 0 -4px 6px rgba(50,115,155,.34)!important;text-shadow:0 1px 0 #fff}
+#rightInfo #goodsOrder ul.head{background:var(--kg),#e99abf!important;box-shadow:inset 0 -4px 6px rgba(170,70,120,.34)!important}
+#rightInfo .round_face{border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 5px #c79ab2,0 5px 10px rgba(112,88,116,.3)}
+#rightInfo .nic_name a{font-family:var(--kp)!important;font-weight:700!important;color:var(--ki)!important}
+#rightInfo [id^="receive_"]{border-color:#5fa67b!important;border-radius:999px!important;background:var(--kg),#a5dcb7!important;color:#1f4a30!important}
+#rightInfo select,#rightInfo input[type="text"]{border:0!important;border-radius:10px!important;background-color:#fff!important;color:var(--ki)!important;box-shadow:var(--kd)!important}
+#rightInfo select:focus,#rightInfo input[type="text"]:focus{outline:2px solid #3d86ac!important;outline-offset:1px}
+#rightInfo .opBox{border-color:#b9a9bd!important;border-radius:10px;box-shadow:inset 0 2px 5px rgba(112,88,116,.26)}
+#rightInfo .opBox>div:nth-child(3){overflow:hidden;border-color:#a497a8!important;border-radius:12px;box-shadow:0 6px 16px rgba(112,88,116,.34)}
+#rightInfo .opBox>div:nth-child(3)>div:hover{background:#ffe3ef!important}
+#rightInfo .btn_order{margin-bottom:14px!important}
+#rightInfo .orderline{border-color:#d9a9c1!important}
+#rightInfo #totals,#rightInfo .totalPrice font{color:#a32a63!important;font-weight:700}
+
+/* ── 환불 정책·문의·후기: 흰 판 ── */
+.kusi-paper{box-sizing:border-box;width:calc(100% - 100px);margin:34px auto 40px;padding:30px 20px 10px;box-shadow:var(--kl)}
+.kusi-paper,#cont_qna,#cont_after{border-radius:16px;background:#fff}
+#cont_qna,#cont_after{box-shadow:0 0 0 16px #fff,0 0 0 17px #a497a8,0 18px 34px 12px rgba(112,88,116,.26)}
+#cont_after{margin-top:60px!important;margin-bottom:50px!important}
+#cont_after>.blank:first-child,#cont_after>#ankerA+.blank{height:10px!important}
+.kusi-paper>.s_title,.kusi-paper>.title_refund,#cont_qna .s_title,#cont_after .s_title{font-family:var(--kp)!important;font-weight:700!important;color:var(--ki)!important}
+#cont_qna .answer_per{border-color:#a9c9da!important;border-radius:999px;background:#eef8fd}
+#cont_qna .listTh,#cont_after .listTh{font-family:var(--kp)!important;color:var(--ki)!important;border:0!important;background:var(--kg),#8cc8e6!important;text-shadow:0 1px 0 #fff}
+#cont_after .listTh{background:var(--kg),#e99abf!important}
+:is(#cont_qna,#cont_after) .listTh:first-child{border-radius:10px 0 0 10px}:is(#cont_qna,#cont_after) .listTh:last-child{border-radius:0 10px 10px 0}
+#cont_qna .listTh:only-child{border-radius:10px}
+#list_qna tr:hover>.qcontent,#list_after tr[style*="70px"]:hover>td{background:#fff3f8}
+[id^="paging"] .num{box-sizing:border-box;border:1px solid #b7a5ba!important;border-radius:10px;background:var(--kg),#e6deec!important;color:var(--ki)!important;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(112,88,116,.24)}
+[id^="paging"] .num.selected{border-color:#bd6f97!important;background:var(--kg),#ec8fb9!important}
+
+/* ── 하단 ── */
+#footer{border-top:1px solid #b9a9bd;background:linear-gradient(#fff,#f6e9f1)!important}
+#gotoTop img{border-radius:50%;background:#d95a93;background-blend-mode:normal;box-shadow:0 0 0 2px #fff,0 0 0 3px #bd6f97,0 4px 8px rgba(112,88,116,.34)}
+
+/* ── 휴대폰 아트머그 ── */
+#header #top_menu>div{position:relative;filter:hue-rotate(-46deg) saturate(.8)}
+#header #top_menu>div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.2) 48%,rgba(255,255,255,0) 52%,rgba(255,255,255,.22) 100%);pointer-events:none}
+section#goodsName,section#writerInfo,section#select_option,section#goodsInfo{box-sizing:border-box;margin-bottom:12px!important;border:0!important;border-radius:16px;background:linear-gradient(#fff,#fbf4f9)!important;box-shadow:var(--kl)}
+section#goodsName{margin-top:12px!important}
+#goodsName .gName,#writerInfo .nic_name a{font-family:var(--kp)!important;font-weight:700!important;color:var(--ki)!important}
+#writerInfo .round_face{border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #c79ab2}
+#select_option .folder_open{box-sizing:border-box;font-family:var(--kp)!important;color:var(--ki)!important;border:0!important;border-radius:16px 16px 4px 4px;background-color:#f1b5cf!important;box-shadow:inset 0 2px 1px #fff,inset 0 28px 0 rgba(255,255,255,.5),inset 0 -4px 6px rgba(170,70,120,.3)}
+#select_option :is(select,input[type="text"],input[type="number"]){border:0!important;border-radius:10px!important;background-color:#fff!important;box-shadow:var(--kd)!important}
+#select_option .add_price{border:0!important;background:transparent!important}
+#select_option .add_price dl.orange{box-sizing:border-box;border:1px solid #a58fa8!important;border-radius:999px;background:var(--kg),#d9cfe2!important;color:var(--ki)!important;font-family:var(--kp);font-weight:700;box-shadow:var(--kb)}
+#select_option #totalPrice{color:#a32a63!important}
+#select_option .btn1,#select_option .btn2{overflow:hidden}
+section#goodsMoreInfo{border:0!important}
+#goodsMoreInfo .folder_link{box-sizing:border-box;margin-bottom:10px;border:0!important;border-radius:14px;background-color:#c3e3f2!important;box-shadow:inset 0 2px 1px #fff,inset 0 23px 0 rgba(255,255,255,.5),inset 0 -4px 6px rgba(50,115,155,.28),0 0 0 1px #8fa9b8,0 4px 8px rgba(112,88,116,.22)}
+#goodsMoreInfo .folder_link a{font-family:var(--kp)!important;color:var(--ki)!important}
+@media(max-width:700px){.kusi-paper{width:auto;margin:24px 0 28px;padding:22px 14px 10px}.kusi-paper>.title_refund{margin:10px 0 30px!important}}
+@media(prefers-reduced-motion:reduce){.btn_open_btn,#rightInfo *,#cont_qna .sBtn1,#select_option *{transition:none!important}}
