@@ -159,9 +159,12 @@ window.KusiApp = (root, base, cursorFrames) => {
 
   /* ---------- 3. 협업 작가 ---------- */
   const C = S.collaborator;
+  // 작품 바로가기: 주소가 없으면 "준비 중"으로 보이고, 수정 페이지에서 주소를 넣으면 새 탭으로 열린다
+  const goUrl = (C.link || "").trim(), go = safe(/^[\w-]+(\.[\w-]+)+/.test(goUrl) ? "https://" + goUrl : goUrl), goLabel = `${esc(C.name)} 작품 바로가기`;
   $("collabBody").innerHTML = `<div class="icons">
       <button type="button" data-open="profile"><svg aria-hidden="true"><use href="#s-heart"/></svg>${esc(C.name)} 프로필</button>
       <button type="button" data-open="collab"><svg aria-hidden="true"><use href="#s-folder"/></svg>협업 작품 보기</button>
+      ${go ? `<a href="${go}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-star"/></svg>${goLabel}</a>` : ""}
     </div><div class="dock" id="dock"></div>`;
   const profile = () => ({
     id: "profile", title: C.name + " 프로필", tone: "blue", docked: $("dock"), content: `<div class="partner">
@@ -169,7 +172,7 @@ window.KusiApp = (root, base, cursorFrames) => {
       <div><p class="name">${esc(C.name)}</p><p>${esc(C.intro)}</p>
       <dl class="kv"><div><dt>담당 분야</dt><dd>${C.role ? C.role.map((r) => `<p><b>${esc(r.who)}</b> ${esc(r.text)}</p>`).join("") : tba(null)}</dd></div><div><dt>협업 할인</dt><dd><b>${esc(C.benefit)}</b></dd></div></dl>
       <p class="tags">${C.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
-      <p class="row"><button class="btn pink" type="button" data-open="collab">협업 작품 보기</button>${link("포트폴리오", C.link)}</p></div></div>`,
+      <p class="row"><button class="btn pink" type="button" data-open="collab">협업 작품 보기</button>${go ? `<a class="btn" href="${go}" target="_blank" rel="noopener">${goLabel}</a>` : `<span class="btn off">${goLabel} (준비 중)</span>`}</p></div></div>`,
   });
   const blank = (label) => `<div class="blank"><svg aria-hidden="true"><use href="#s-spark"/></svg><span>${label}</span></div>`;
   // 버튼을 누르면 첫 번째 사진(before)이 두 번째 사진(after)으로 통통 튀며 바뀌고, 그림을 누르면 크게 본다

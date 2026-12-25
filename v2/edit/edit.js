@@ -214,7 +214,7 @@
       ["협업 작품", "위에 있을수록 먼저 보입니다. 새 작품은 맨 위에 들어갑니다.", () => D, [
         list("작품", "collabWorks", (w) => w.title || "협업 작품 " + (D.collabWorks.indexOf(w) + 1), () => ({ before: null, after: null }), [square("첫 번째 사진 (헤드 원화)", "before", "1:1 그림이면 자르지 않고 그대로 넣습니다."), square("두 번째 사진 (완성 모습)", "after", "1:1로 자릅니다. 자를 위치를 옮길 수 있어요."), text("작품 이름 (선택)", "title")], true),
         num("전체 협업 작업 수", "collabTotal", "여기서 올린 작품 수를 뺀 만큼 ‘외 N개 이상의 작업’으로 보입니다.", 0)]],
-      ["협업 작가 소개", "", () => D.collaborator, [photo("그림", "image", 900), text("이름", "name"), text("한 줄 소개", "intro"), list("담당 분야", "role", (r) => r.who, () => ({ who: "", text: "" }), [text("이름", "who"), area("담당", "text")]), area("협업 할인", "benefit"), lines("태그", "tags"), text("포트폴리오 주소", "link", "아트머그에서는 결제 전 SNS 교환이 불가하니 주의해주세요.")]],
+      ["협업 작가 소개", "", () => D.collaborator, [photo("그림", "image", 900), text("이름", "name"), text("한 줄 소개", "intro"), list("담당 분야", "role", (r) => r.who, () => ({ who: "", text: "" }), [text("이름", "who"), area("담당", "text")]), area("협업 할인", "benefit"), lines("태그", "tags"), text("작품 바로가기 주소", "link", "작가님의 아트머그 페이지 주소를 넣습니다. 비워두면 버튼이 ‘준비 중’으로 보입니다. 결제 전 SNS 교환이 불가하니 SNS 주소는 넣지 마세요.")]],
     ]],
     ["일정", "calendar", [
       ["달력 일정", "", () => D, [list("일정", "events", (e) => [e.date, e.title].filter(Boolean).join(" · "), () => ({ type: "work", date: today(), end: null, title: "", text: null }), [pick("상태", "type", EVENT), row(date("시작일", "date"), date("끝나는 날", "end", "하루면 비워둡니다.")), text("제목", "title"), area("설명", "text")])]],
