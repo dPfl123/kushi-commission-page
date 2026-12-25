@@ -18,9 +18,9 @@ window.KUSI_MARKUP = String.raw`<!-- 스티커 모양 -->
   <div class="main">
     <header class="hero">
       <div class="hero-copy">
-        <h1>쿠시 커미션<small>3D 버츄얼 얼굴 · 렌즈 원화</small></h1>
-        <p class="hero-text">작업물을 받으셨을 때 후회 없이 만족하실 수 있도록, 한 장 한 장 정성껏 작업하겠습니다.</p>
-        <ul class="chips"><li>4000 × 4000px</li><li>200dpi</li><li>평균 7–10일</li><li>기본 수정 3회</li><li>협업 할인</li></ul>
+        <h1></h1>
+        <p class="hero-text"></p>
+        <ul class="chips"></ul>
         <p class="hero-cta"><a class="btn pink" href="#apply">신청서 쓰기</a><a class="btn" href="#price">가격 보기</a></p>
       </div>
       <svg class="stk" style="left:4%;top:14%;width:15%;rotate:-14deg" aria-hidden="true"><use href="#s-bow"/></svg>

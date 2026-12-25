@@ -17,9 +17,9 @@
     l.rel = "stylesheet"; l.href = href; l.onload = l.onerror = done;
     parent.append(l);
   });
-  const js = (file) => new Promise((done, fail) => {
+  const js = (file, q = v) => new Promise((done, fail) => {
     const s = document.createElement("script");
-    s.charset = "utf-8"; s.src = base + file + v; s.async = false; s.onload = done; s.onerror = () => fail(new Error(file));
+    s.charset = "utf-8"; s.src = base + file + q; s.async = false; s.onload = done; s.onerror = () => fail(new Error(file));
     document.head.append(s);
   });
 
@@ -64,8 +64,12 @@
   }
 
   const root = mount.attachShadow({ mode: "open" });
-  Promise.all([css(base + "css/style.css" + v, root), js("data/site-data.js"), js("js/markup.js"), js("js/windows.js"), js("js/app.js")])
+  Promise.all([css(base + "css/style.css" + v, root), js("data/site-data.js", "?t=" + Math.floor(Date.now() / 60000)), js("js/markup.js"), js("js/windows.js"), js("js/app.js")])
     .then(() => {
+      // 수정 페이지(edit/)의 미리보기 안에서는 아직 저장하지 않은 내용을 보여준다
+      try {
+        if (window.parent !== window && window.parent.KUSI_PREVIEW) { window.SITE = window.parent.KUSI_PREVIEW(); window.KUSI_STILL = true; }
+      } catch { /* 다른 사이트 안에 있을 때 */ }
       const app = document.createElement("div");
       app.className = "app";
       app.id = "top";

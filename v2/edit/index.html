@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>쿠시 상세페이지 수정</title>
+<link rel="stylesheet" href="edit.css">
+</head>
+<body>
+<main id="login" class="login">
+  <form id="loginForm" class="card">
+    <h1>쿠시 상세페이지 수정</h1>
+    <label for="key">깃허브 열쇠(토큰)</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+    <label class="check"><input id="keep" type="checkbox"> 이 기기에서 기억하기 <small>(혼자 쓰는 기기에서만)</small></label>
+    <p id="loginMsg" class="msg" role="status"></p>
+    <button class="btn main" type="submit">들어가기</button>
+    <button class="btn" type="button" id="look">열쇠 없이 둘러보기</button>
+    <details>
+      <summary>열쇠 만드는 방법</summary>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=kusi-edit&amp;contents=write" target="_blank" rel="noopener">깃허브의 열쇠 만들기 화면</a>을 엽니다.</li>
+        <li><b>Expiration</b>에서 사용 기간을 고릅니다. 기간이 지나면 새로 만들면 됩니다.</li>
+        <li><b>Repository access</b>에서 <b>Only select repositories</b>를 고르고 <b>kushi-commission-page</b>만 선택합니다.</li>
+        <li><b>Permissions</b>에서 <b>Contents</b>가 <b>Read and write</b>인지 확인합니다. 다른 권한은 필요 없습니다.</li>
+        <li><b>Generate token</b>을 누르고, 나온 글자를 복사해 위 칸에 붙여 넣습니다.</li>
+      </ol>
+      <p>열쇠는 비밀번호와 같습니다. 다른 사람에게 보내거나 대화창에 적지 마세요.</p>
+    </details>
+  </form>
+</main>
+
+<div id="desk" hidden>
+  <header class="top">
+    <b class="logo">쿠시 상세페이지 수정</b>
+    <span id="state" class="state" role="status"></span>
+    <button class="btn" type="button" id="undo" disabled>실행 취소</button>
+    <button class="btn" type="button" id="history">이전 내용</button>
+    <button class="btn main" type="button" id="save" disabled>저장</button>
+    <button class="btn" type="button" id="logout">나가기</button>
+  </header>
+  <nav id="tabs" class="tabs" aria-label="수정할 곳"></nav>
+  <div class="cols">
+    <section id="form" class="form"></section>
+    <section class="view" aria-label="미리보기">
+      <div class="view-bar"><b>미리보기</b><span>저장 전 모습입니다</span><button class="btn" type="button" data-size="pc" aria-pressed="true">PC</button><button class="btn" type="button" data-size="phone" aria-pressed="false">휴대폰</button></div>
+      <div id="stage" class="stage"></div>
+    </section>
+  </div>
+  <button class="btn main peek" type="button" id="peek" aria-pressed="false">미리보기</button>
+</div>
+
+<dialog id="hist"><h2>이전 내용</h2><p>고르면 그때의 내용을 불러옵니다. 확인한 뒤 저장을 눌러야 상세페이지가 바뀝니다.</p><div id="histList"></div><button class="btn" type="button" id="histClose">닫기</button></dialog>
+<script src="edit.js"></script>
+</body>
+</html>

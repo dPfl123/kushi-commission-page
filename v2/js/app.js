@@ -1,8 +1,8 @@
 window.KusiApp = (root, base, cursorFrames) => {
   const S = window.SITE, $ = (id) => root.getElementById(id);
   // 이미지 주소를 이 사이트 기준의 전체 주소로 바꾼다 (아트머그 주소에서 불러오기 때문)
-  const abs = (u) => (u && !/^(https?:|data:|\/\/)/i.test(u) ? base + u : u);
-  [S.collaborator, ...S.collabWorks, ...S.gallery, ...S.shop.items].forEach((o) => ["image", "thumb", "cut", "view", "before", "after", "beforeThumb", "afterThumb"].forEach((k) => { if (o[k]) o[k] = abs(o[k]); }));
+  const abs = (u) => (u && !/^(https?:|data:|blob:|\/\/)/i.test(u) ? base + u : u);
+  [S.artist, S.collaborator, ...S.collabWorks, ...S.gallery, ...S.shop.items].forEach((o) => ["image", "thumb", "cut", "view", "before", "after", "beforeThumb", "afterThumb"].forEach((k) => { if (o[k]) o[k] = abs(o[k]); }));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const won = (n) => (n == null ? "가격 미정" : n.toLocaleString("ko-KR") + "원");
   const plus = (n) => (n < 0 ? "−" : "+") + Math.abs(n).toLocaleString("ko-KR") + "원";
@@ -20,7 +20,7 @@ window.KusiApp = (root, base, cursorFrames) => {
   const NAV = [["notice", "NOTICE", "공지"], ["about", "ABOUT", "소개"], ["collaborators", "COLLABORATORS", "협업 작가"], ["calendar", "CALENDAR", "작업기간"], ["gallery", "GALLERY", "작업 샘플"], ["price", "PRICE", "가격"], ["shop", "PERSONAL SHOP", "개인작 판매"], ["apply", "APPLY", "신청서"]];
   $("navList").innerHTML = NAV.map(([id, en, ko]) => `<a href="#${id}"><svg aria-hidden="true"><use href="#s-folder"/></svg><span><b lang="en">${en}</b><small>${ko}</small></span></a>`).join("");
   const navLinks = [...$("navList").children], app = $("top"), nav = $("nav"), bar = $("taskbar");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !!window.KUSI_STILL;
   /* 아트머그는 긴 상세 내용을 "더보기"로 접어둔다. 아래쪽으로 이동하기 전에 펼친다. */
   const fold = root.host.closest(".detailinfo");
   function unfold() {
@@ -118,6 +118,12 @@ window.KusiApp = (root, base, cursorFrames) => {
   new ResizeObserver(device).observe(app);
   addEventListener("orientationchange", () => setTimeout(device, 300));
 
+  /* ---------- 첫 화면 ---------- */
+  const H = S.hero, hero = root.querySelector(".hero");
+  hero.querySelector("h1").innerHTML = `${esc(H.title)}<small>${esc(H.sub)}</small>`;
+  hero.querySelector(".hero-text").textContent = H.text;
+  hero.querySelector(".chips").innerHTML = H.chips.map((c) => `<li>${esc(c)}</li>`).join("");
+
   /* ---------- 1. 공지 ---------- */
   const N = S.notice, imp = N.important;
   $("noticeBody").innerHTML = `
@@ -137,7 +143,7 @@ window.KusiApp = (root, base, cursorFrames) => {
   $("aboutBody").innerHTML = `<div class="about">
     <div class="about-art">
       <span class="float-shape"></span>
-      <figure class="photo"><img src="${base}assets/view/profile-s.webp" alt="쿠시 대표 프로필 그림" loading="lazy" decoding="async"><figcaption lang="en">${esc(A.nameEn)}</figcaption></figure>
+      <figure class="photo"><img src="${esc(S.artist.image)}" alt="쿠시 대표 프로필 그림" loading="lazy" decoding="async"><figcaption lang="en">${esc(A.nameEn)}</figcaption></figure>
       ${stk("bow", "left:-3%;top:-2%;width:30%;rotate:-18deg")}${stk("spark", "right:4%;top:3%;width:16%")}${stk("heart", "left:0;bottom:4%;width:17%;rotate:-12deg")}
     </div>
     <div class="about-copy">
@@ -499,7 +505,7 @@ window.KusiApp = (root, base, cursorFrames) => {
       <div class="count"><span><b>${esc(P.confirm.name)}</b><small>${esc(P.confirm.note)} ${plus(P.confirm.price)}</small></span><button type="button" id="cMinus" aria-label="컨펌 횟수 줄이기">−</button><output id="cCount">0</output><button type="button" id="cPlus" aria-label="컨펌 횟수 늘리기">+</button></div>
       <div class="picks">${P.extras.map((x, i) => pick("checkbox", "extra", i, x.name, plus(x.price))).join("")}</div>
       <div class="two"><label for="fUse">사용 용도<select id="fUse"><option value="">선택 안 함</option>${P.usage.map((u, i) => `<option value="${i}">${esc(u.name)} · ${u.times === 1 ? "추가 배수 없음" : "×" + u.times}</option>`).join("")}</select></label>
-      <label for="fDisc">협업 작가 할인<select id="fDisc"><option value="">선택 안 함</option><option value="1">${esc(P.discount.label)} ${-P.discount.price / 1000},000원 할인</option></select></label>
+      <label for="fDisc">협업 작가 할인<select id="fDisc"><option value="">선택 안 함</option><option value="1">${esc(P.discount.label)} ${won(-P.discount.price)} 할인</option></select></label>
       <label for="fDue">희망 마감일<input id="fDue" type="date" min="${today}"></label>
       <label for="fEtc" class="wide">기타 요청 사항<textarea id="fEtc" rows="4" placeholder="추가로 전달할 내용을 적어주세요."></textarea></label></div></fieldset>
     <div class="total"><div><span>내가 고른 항목</span><div id="chosen" class="chosen"></div></div><p><span>예상 견적</span><strong id="sum" aria-live="polite"></strong></p></div>
