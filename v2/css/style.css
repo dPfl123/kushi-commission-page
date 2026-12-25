@@ -152,7 +152,12 @@ h1 small{display:block;font-size:calc(16px*var(--k));margin-top:4px}
 #calGrid button>span{font-size:calc(14px*var(--k));font-weight:500;line-height:calc(24px*var(--k));width:calc(24px*var(--k));white-space:nowrap;text-align:center}
 #calGrid .today>span{background:var(--deep);color:#fff;border-radius:50%}
 #calGrid em{font-style:normal;font-size:calc(12px*var(--k));line-height:1.5;padding:0 4px;color:#3f3b44;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.e-open{background:#bfe6c8}.e-plan{background:#f7e08c}.e-start{background:var(--sky)}.e-due{background:#f2a9c6}.e-off{background:#cfcdd4}
+.e-work{background:#f7b6d2}.e-off{background:#cfc6de}
+/* 이어지는 일정: 한 주 안에서는 막대 하나 */
+.weeks{display:grid;gap:4px}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:calc(28px*var(--k)) repeat(var(--n),calc(20px*var(--k))) minmax(6px,1fr);gap:0 4px}
+.week button{grid-row:1/span calc(var(--n) + 2)}
+#calGrid em{z-index:1;align-self:center;height:calc(18px*var(--k));margin:0 4px;padding:0 7px;line-height:calc(17px*var(--k));pointer-events:none;border-radius:9px;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(120,80,110,.18),0 0 0 1px rgba(130,95,125,.42)}
+#calGrid .before{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}#calGrid .after{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .ev-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0;font-size:calc(14px*var(--k))}.cal i[class]{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid rgba(80,60,80,.4)}
 .detail{padding:14px 16px;background:#fdf6cf;box-shadow:inset 0 0 0 1px #d8c777;font-size:calc(15px*var(--k))}.detail h4{font:700 calc(15px*var(--k)) var(--px);color:var(--deep);margin-bottom:4px}
 
@@ -353,7 +358,7 @@ form input:not([type=checkbox]):not([type=file]),select,textarea{border:1px soli
 input[type=checkbox]{border:1px solid #9d94a5;border-radius:7px;box-shadow:var(--dent)}input[type=checkbox]:checked{box-shadow:inset 0 2px 1px rgba(255,255,255,.5),inset 0 -3px 4px rgba(75,10,45,.4),0 1px 0 #fff}
 .slots div{border-radius:11px;box-shadow:var(--dent)}.drop{border-radius:14px;box-shadow:var(--dent)}
 #calGrid button{border-color:#d3ccd8;border-radius:10px;background:linear-gradient(#fff,#f1eef4);box-shadow:inset 0 2px 1px #fff,inset 0 -3px 4px rgba(120,90,120,.13),0 1px 2px rgba(112,88,116,.2)}
-#calGrid button:hover{background:linear-gradient(#fff,#cfe9f6)}#calGrid button[aria-pressed=true]{border-color:#bd6f97;background:linear-gradient(#f8c6db,#fdeaf3);box-shadow:inset 0 3px 5px rgba(165,50,110,.3)}#calGrid em{border-radius:5px}
+#calGrid button:hover{background:linear-gradient(#fff,#cfe9f6)}#calGrid button[aria-pressed=true]{border-color:#bd6f97;background:linear-gradient(#f8c6db,#fdeaf3);box-shadow:inset 0 3px 5px rgba(165,50,110,.3)}
 /* 작업 표시줄과 첫 화면 글자 */
 .taskbar{border:0;border-radius:18px 18px 0 0;background:linear-gradient(#fff,#f1edf3 45%,#dcd8e2 52%,#eeebf1);box-shadow:inset 0 2px 1px #fff,0 0 0 1px var(--edge),0 -5px 14px rgba(112,88,116,.26)}
 
@@ -412,7 +417,7 @@ input[type=checkbox]{border:1px solid #9d94a5;border-radius:7px;box-shadow:var(-
   .partner .photo{width:min(230px,90%);margin:auto}.steps{grid-template-columns:1fr 1fr}
   .collage{gap:20px 10px;padding-inline:2px}.piece,.piece.lens{grid-column:span 6}.head+.lens{grid-column:1/span 6}.is-photo{padding:6px}
   .light-pic{width:min(94vw,(100dvh - 230px)*var(--r))}.light-go{top:auto;bottom:14px;translate:none}.light-n{bottom:28px}
-  .grid{gap:2px}#calGrid button{min-height:52px;padding:2px;align-items:center}#calGrid em{width:100%;height:7px;font-size:0;padding:0}
+  .grid{gap:2px}.weeks{gap:3px}.week{gap:0 2px;grid-template-rows:calc(27px*var(--k)) repeat(var(--n),18px) minmax(4px,1fr)}#calGrid button{min-height:52px;padding:2px;align-items:center}#calGrid em{height:16px;margin-inline:2px;padding:0 4px;font-size:11px;line-height:15px;text-overflow:clip}#calGrid .before{margin-left:0}#calGrid .after{margin-right:0}
   .cal .body{padding:8px}.total{flex-direction:column;align-items:stretch}.total p{text-align:left}
   th,td{padding:10px 9px}td{font-size:calc(13px*var(--k))}td b{font-size:calc(15px*var(--k))}
   .row.end .btn{flex:1}.pop>.body{padding:14px}

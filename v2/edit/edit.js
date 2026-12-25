@@ -24,6 +24,7 @@
     const i = s.indexOf("window.SITE");
     const d = JSON.parse(s.slice(s.indexOf("=", i) + 1).trim().replace(/;$/, ""));
     if (!d.hero || !d.notice || !d.price) throw new Error("format");
+    d.events.forEach((e) => (e.type = e.type === "off" ? "off" : "work")); // 예전 종류는 두 가지로 모은다
     d.terms ||= []; // 이용 규정을 만들기 전의 내용
     return d;
   };
@@ -190,7 +191,7 @@
   /* ---------- 화면 구성 ---------- */
   const OPEN = [["OPEN", "접수 가능 (OPEN)"], ["LIMITED", "잔여 슬롯 적음 (LIMITED)"], ["FULL", "마감 (FULL)"], ["CLOSED", "접수 중단 (CLOSED)"], ["WAITING", "대기 접수 (WAITING)"], [null, "미정"]];
   const SALE = [["AVAILABLE", "판매 중"], ["RESERVED", "예약 중"], ["SOLD OUT", "판매 완료"], [null, "미정"]];
-  const EVENT = [["plan", "작업 예정"], ["start", "작업 시작"], ["due", "작업 마감"], ["off", "휴무"], ["open", "신규 접수"]];
+  const EVENT = [["work", "작업중"], ["off", "휴무/기타작업"]];
   const won = (n) => (n == null ? "가격 미정" : Number(n).toLocaleString("ko-KR") + "원");
   const both = [text("제목", "title"), area("내용", "text")];
   const product = [text("이름", "name"), text("제공 파일", "file"), num("가격 (원)", "price"), bool("신청서에 렌즈 칸 열기", "lens")];
@@ -216,7 +217,7 @@
       ["협업 작가 소개", "", () => D.collaborator, [photo("그림", "image", 900), text("이름", "name"), text("한 줄 소개", "intro"), list("담당 분야", "role", (r) => r.who, () => ({ who: "", text: "" }), [text("이름", "who"), area("담당", "text")]), area("협업 할인", "benefit"), lines("태그", "tags"), text("포트폴리오 주소", "link", "아트머그에서는 결제 전 SNS 교환이 불가하니 주의해주세요.")]],
     ]],
     ["일정", "calendar", [
-      ["달력 일정", "", () => D, [list("일정", "events", (e) => [e.date, e.title].filter(Boolean).join(" · "), () => ({ type: "plan", date: today(), end: null, title: "", text: null }), [pick("종류", "type", EVENT), row(date("시작일", "date"), date("끝나는 날", "end", "하루면 비워둡니다.")), text("제목", "title"), area("설명", "text")])]],
+      ["달력 일정", "", () => D, [list("일정", "events", (e) => [e.date, e.title].filter(Boolean).join(" · "), () => ({ type: "work", date: today(), end: null, title: "", text: null }), [pick("상태", "type", EVENT), row(date("시작일", "date"), date("끝나는 날", "end", "하루면 비워둡니다.")), text("제목", "title"), area("설명", "text")])]],
       ["슬롯 현황", "", () => D.slots, [row(num("전체 슬롯", "total", "비우면 숨김"), num("마감", "full", "비우면 숨김")), text("신규 접수", "open", "숫자나 글자를 적습니다."), pick("대기 접수", "waiting", [[true, "가능"], [false, "불가"], [null, "숨김"]]), list("작업별 상태", "types", (t) => t.name, () => ({ name: "", status: "OPEN" }), [text("이름", "name"), pick("상태", "status", OPEN)])]],
       ["작업 기간", "", () => D.period, [text("큰 글자", "big"), area("설명", "text")]],
     ]],

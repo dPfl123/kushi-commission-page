@@ -241,7 +241,7 @@ window.KusiApp = (root, base, cursorFrames) => {
 
   /* ---------- 4. 캘린더 ---------- */
   const L = S.slots, slot = (name, n) => (n == null ? "" : `<div><dt>${name}</dt><dd><b>${esc(n)}</b></dd></div>`);
-  const EV = { open: "신규 접수", plan: "작업 예정", start: "작업 시작", due: "작업 마감", off: "휴무" };
+  const EV = { work: "작업중", off: "휴무/기타작업" }, kind = (e) => (e.type === "off" ? "off" : "work");
   $("calBody").innerHTML = `<div class="cal-wrap">
     <aside class="slot-side">
       ${mini("슬롯 현황", `<dl class="slots">${slot("전체 슬롯", L.total)}${slot("신규 접수", L.open)}${slot("마감", L.full)}${slot("대기 접수", L.waiting == null ? null : L.waiting ? "가능" : "불가")}</dl>
@@ -250,7 +250,7 @@ window.KusiApp = (root, base, cursorFrames) => {
       <div class="note pink"><p class="big" lang="en">${esc(S.period.big)}</p><p>${esc(S.period.text)}</p></div>
     </aside>
     <div class="win cal"><div class="bar"><button type="button" id="calPrev" aria-label="이전 달">◀</button><h3 id="calTitle" aria-live="polite"></h3><button type="button" id="calNext" aria-label="다음 달">▶</button></div>
-      <div class="body"><div class="grid head" aria-hidden="true">${[..."일월화수목금토"].map((d) => `<span>${d}</span>`).join("")}</div><div class="grid" id="calGrid"></div>
+      <div class="body"><div class="grid head" aria-hidden="true">${[..."일월화수목금토"].map((d) => `<span>${d}</span>`).join("")}</div><div class="weeks" id="calGrid"></div>
       <p class="ev-legend">${Object.entries(EV).map(([k, v]) => `<span><i class="e-${k}"></i>${v}</span>`).join("")}</p>
       <div class="detail" id="calDetail" aria-live="polite"></div></div></div></div>`;
   const now = new Date(), iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -260,16 +260,31 @@ window.KusiApp = (root, base, cursorFrames) => {
   function detail() {
     const [y, m, d] = picked.split("-").map(Number), list = on(picked);
     $("calDetail").innerHTML = `<h4>${y}년 ${m}월 ${d}일</h4>` + (list.length
-      ? list.map((e) => `<p><i class="e-${esc(e.type)}"></i><b>${esc(EV[e.type] || "일정")}</b> ${esc(e.title)}${e.text ? `<br>${esc(e.text)}` : ""}</p>`).join("")
+      ? list.map((e) => `<p><i class="e-${kind(e)}"></i><b>${EV[kind(e)]}</b> ${esc(e.title)}${e.text ? `<br>${esc(e.text)}` : ""}</p>`).join("")
       : `<p>${S.events.length ? "등록된 일정이 없습니다." : "아직 등록된 작업 일정이 없습니다."}</p>`);
   }
   function calendar() {
     $("calTitle").textContent = `${cy}년 ${cm + 1}월`;
     const first = new Date(cy, cm, 1).getDay(), days = new Date(cy, cm + 1, 0).getDate();
-    let h = "<i></i>".repeat(first);
-    for (let d = 1; d <= days; d++) {
-      const k = iso(cy, cm, d), ev = on(k);
-      h += `<button type="button" data-day="${k}" aria-pressed="${k === picked}" class="${k === today ? "today" : ""}" aria-label="${cm + 1}월 ${d}일${ev.length ? ", " + ev.map((e) => esc(EV[e.type] || "일정")).join(", ") : ""}"><span>${d}</span>${ev.map((e) => `<em class="e-${esc(e.type)}">${esc(e.title)}</em>`).join("")}</button>`;
+    // 한 주를 한 줄로 만들고, 며칠 이어지는 일정은 막대 하나로 잇는다. 주가 바뀔 때만 끊긴다.
+    let h = "";
+    for (let from = 1 - first; from <= days; from += 7) {
+      const a = Math.max(1, from), b = Math.min(days, from + 6), A = iso(cy, cm, a), B = iso(cy, cm, b), ends = [];
+      const bars = S.events.filter((e) => e.date <= B && (e.end || e.date) >= A)
+        .sort((x, y) => x.date.localeCompare(y.date) || (y.end || y.date).localeCompare(x.end || x.date))
+        .map((e) => {
+          const end = e.end || e.date, s = e.date < A ? a : +e.date.slice(8), t = end > B ? b : +end.slice(8);
+          let row = ends.findIndex((d) => d < s);
+          if (row < 0) row = ends.length;
+          ends[row] = t;
+          return `<em class="e-${kind(e)}${e.date < A ? " before" : ""}${end > B ? " after" : ""}" style="grid-column:${s - from + 1}/span ${t - s + 1};grid-row:${row + 2}" aria-hidden="true">${esc(e.title || EV[kind(e)])}</em>`;
+        }).join("");
+      let cells = "";
+      for (let d = a; d <= b; d++) {
+        const k = iso(cy, cm, d), ev = on(k);
+        cells += `<button type="button" data-day="${k}" aria-pressed="${k === picked}" class="${k === today ? "today" : ""}" style="grid-column:${d - from + 1}" aria-label="${cm + 1}월 ${d}일${ev.length ? ", " + ev.map((e) => EV[kind(e)]).join(", ") : ""}"><span>${d}</span></button>`;
+      }
+      h += `<div class="week" style="--n:${ends.length || 1}">${cells}${bars}</div>`;
     }
     $("calGrid").innerHTML = h;
     detail();
