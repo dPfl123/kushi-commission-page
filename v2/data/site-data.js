@@ -138,10 +138,22 @@ window.SITE = {
       "afterThumb": "assets/uploads/2026-12-25-df593f6e.webp"
     },
     {
-      "before": "assets/uploads/2026-12-25-03e5df79.webp",
+      "before": "assets/uploads/2026-12-25-5380e72f.webp",
       "after": "assets/uploads/2026-12-25-c2ba095b.webp",
-      "beforeThumb": "assets/uploads/2026-12-25-8426e669.webp",
+      "beforeThumb": "assets/uploads/2026-12-25-1b56c16d.webp",
       "afterThumb": "assets/uploads/2026-12-25-5a316586.webp"
+    },
+    {
+      "before": "assets/uploads/2026-12-25-5f660990.webp",
+      "after": "assets/uploads/2026-12-25-5cfdb0b6.webp",
+      "beforeThumb": "assets/uploads/2026-12-25-66c94497.webp",
+      "afterThumb": "assets/uploads/2026-12-25-5cb5add1.webp"
+    },
+    {
+      "before": "assets/uploads/2026-12-25-e501dddf.webp",
+      "after": "assets/uploads/2026-12-25-118ce144.webp",
+      "beforeThumb": "assets/uploads/2026-12-25-fa6a525a.webp",
+      "afterThumb": "assets/uploads/2026-12-25-7649b772.webp"
     }
   ],
   "collabTotal": 10,
