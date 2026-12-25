@@ -130,6 +130,12 @@ window.SITE = {
       "after": "assets/collab/01-after.webp",
       "beforeThumb": "assets/collab/01-before-s.webp",
       "afterThumb": "assets/collab/01-after-s.webp"
+    },
+    {
+      "before": "assets/uploads/2026-12-25-fe681eed.webp",
+      "after": "assets/uploads/2026-12-25-ff22ade1.webp",
+      "beforeThumb": "assets/uploads/2026-12-25-4d4a35aa.webp",
+      "afterThumb": "assets/uploads/2026-12-25-df593f6e.webp"
     }
   ],
   "collabTotal": 10,
