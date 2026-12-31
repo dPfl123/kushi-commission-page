@@ -180,6 +180,27 @@ window.SITE = {
       "end": "2027-01-10",
       "title": "ㄹㅁ님",
       "text": null
+    },
+    {
+      "type": "work",
+      "date": "2027-01-01",
+      "end": "2027-01-05",
+      "title": "ㅋㅁ님",
+      "text": null
+    },
+    {
+      "type": "work",
+      "date": "2027-01-01",
+      "end": "2027-01-06",
+      "title": "ㄴㅎ님",
+      "text": null
+    },
+    {
+      "type": "work",
+      "date": "2027-01-02",
+      "end": "2027-01-06",
+      "title": "ㅂㅇ님",
+      "text": null
     }
   ],
   "period": {
